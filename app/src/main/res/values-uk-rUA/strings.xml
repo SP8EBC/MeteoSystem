@@ -117,4 +117,8 @@
     <string name="refreshing_station_list">Refreshing station list</string>
     <string name="all_stations_empty_list1">There are no stations on this list.</string>
     <string name="loading">Loading...</string>
+    <string name="meters_per_second_full">Метри за секунду</string>
+    <string name="histogram_more">БІЛЬШЕ</string>
+    <string name="histogram_less">МЕНШЕ</string>
+    <string name="histogram_records">Кількість записів даних: %1$d</string>
 </resources>

@@ -120,6 +120,10 @@
     <string name="all_stations_empty_list1">There are no stations on this list.</string>
     <string name="all_station_empty_list2">Please wait or pull down to refresh list.</string>
     <string name="loading">Wird geladen...</string>
+    <string name="meters_per_second_full">Meter pro Sekunde</string>
+    <string name="histogram_more">MEHR</string>
+    <string name="histogram_less">WENIGER</string>
+    <string name="histogram_records">Anzahl der Datensätze: %1$d</string>
 </resources>
 
 

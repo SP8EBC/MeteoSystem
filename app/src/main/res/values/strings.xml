@@ -36,7 +36,7 @@
     <string name="apply">Apply</string>
     <string name="cancel">Cancel</string>
     <string name="wind_rose">Wind Rose</string>
-    <string name="histogram">Histogram</string>
+    <string name="histogram" translatable="false">Histogram</string>
     <string name="mean_value_short">Avg:</string>
     <string name="max_value_short">Max:</string>
     <string name="add_fav">Add to favourites</string>
@@ -153,4 +153,8 @@
     <string name="credits_2_rafal" translatable="false">Rafał Woloszyn</string>
     <string name="search_for_station">Search for station</string>
     <string name="search_bar">Search</string>
+    <string name="meters_per_second_full">Meters per second</string>
+    <string name="histogram_more">MORE</string>
+    <string name="histogram_less">LESS</string>
+    <string name="histogram_records">Number of data records: %1$d</string>
 </resources>
