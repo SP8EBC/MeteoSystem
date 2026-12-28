@@ -64,7 +64,7 @@
         <string name="wind_direction_plots">Wind Richtung </string>
         <string name="temperature_plot">temperatu</string>
         <string name="humidity_plot">feichtigkeit</string>
-        <string name="station_doesnt_measure">Die Station misst keine Parameter </string>
+        <string name="station_doesnt_measure">Die Station misst diesen Parameter nicht</string>
         <string name="click_on_plot">"Druck auf dem Diagramm "</string>
         <string name="sort_alphabetical">Alphabetisch sortieren </string>
         <string name="sort_in_adding_order">Sortiere nach hinzufügen datum </string>
