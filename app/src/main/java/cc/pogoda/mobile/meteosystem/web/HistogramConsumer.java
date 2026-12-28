@@ -14,17 +14,17 @@ import retrofit2.http.Query;
  */
 public interface HistogramConsumer {
 
-    @GET("meteo_backend_ext/station/{stationName}/histogram/direction")
+    @GET("meteo_backend/station/{stationName}/histogram/direction")
     Call<HistogramDirection> getDirectionHistogramForStation(@Path("stationName")String station,
                                                              @Query("from")Long from,
                                                              @Query("to")Long to);
 
-    @GET("meteo_backend_ext/station/{stationName}/histogram/speed")
+    @GET("meteo_backend/station/{stationName}/histogram/speed")
     Call<HistogramSpeed> getSpeedHistogramForStation(@Path("stationName")String station,
                                                      @Query("from")Long from,
                                                      @Query("to")Long to);
 
-    @GET("meteo_backend_ext/station/{stationName}/histogram/gusts")
+    @GET("meteo_backend/station/{stationName}/histogram/gusts")
     Call<HistogramSpeed> getGustsHistogramForStation(@Path("stationName")String station,
                                                      @Query("from")Long from,
                                                      @Query("to")Long to);
