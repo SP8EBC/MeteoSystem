@@ -33,6 +33,19 @@
 
         </LinearLayout>
 
+        <!-- number of data records used -->
+        <TextView
+            android:id="@+id/textViewHistogramRecords"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/summary_box"
+            android:fontFamily="@font/alegreya_sans_sc_medium"
+            android:text="@string/loading"
+            android:textAlignment="center"
+            android:textColor="@color/summary_text"
+            android:textSize="18sp" />
+
         <!-- wind direction -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -52,6 +65,12 @@
 
             <cc.pogoda.mobile.meteosystem.activity.plot.DirectionHistogramView
                 android:id="@+id/directionHistogramView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+
+            <cc.pogoda.mobile.meteosystem.activity.plot.SpeedColorScaleView
+                android:id="@+id/directionColorScaleView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp" />

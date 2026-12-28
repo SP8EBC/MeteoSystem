@@ -47,4 +47,13 @@ public class HistogramSpeed {
 
     /** 10 m/s and above */
     public int overTen;
+
+    /** Number of measurements in each bin, from 0 - 1 m/s up to 10 m/s and above */
+    public int[] toArray() {
+        return new int[] {
+                lessThanOne, oneToTwo, twoToThree, threeToFour,
+                fourToFive, fiveToSix, sixToSeven, sevenToEight,
+                eightToNine, nineToTen, overTen
+        };
+    }
 }

@@ -118,5 +118,9 @@
     <string name="all_stations_empty_list1">There are no stations on this list.</string>
     <string name="all_station_empty_list2">Please wait or pull down to refresh list.</string>
     <string name="loading">Loading...</string>
+    <string name="meters_per_second_full">Meters per second</string>
+    <string name="histogram_more">MORE</string>
+    <string name="histogram_less">LESS</string>
+    <string name="histogram_records">Number of data records: %1$d</string>
 
 </resources>

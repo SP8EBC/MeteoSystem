@@ -266,7 +266,23 @@ public class StationDetailsActivity extends ToolbarActivity {
             }
 
             windRoseButton = findViewById(R.id.imageButtonWindRose);
-            windRoseButton.setOnClickListener(windRoseClickEvent);
+            if (parameters.windSpeed) {
+                windRoseButton.setOnClickListener(windRoseClickEvent);
+            }
+            else {
+                windRoseButton.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        AlertDialog.Builder builder = new AlertDialog.Builder(act);
+                        builder.setMessage(R.string.station_doesnt_measure);
+                        builder.setPositiveButton(R.string.ok, (DialogInterface var1, int var2) -> {
+                            var1.dismiss();
+                        });
+                        builder.create();
+                        builder.show();
+                    }
+                });
+            }
 
             temperatureButton = findViewById(R.id.imageButtonPlotsTemperature);
             temperatureButton.setOnClickListener(temperaturePlotButtonClickEvent);

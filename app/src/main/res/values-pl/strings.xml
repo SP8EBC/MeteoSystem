@@ -120,4 +120,8 @@
     <string name="loading">Ładowanie...</string>
     <string name="search_for_station">Wyszukaj stacji</string>
     <string name="search_bar">Wyszukaj</string>
+    <string name="meters_per_second_full">Metry na sekundę</string>
+    <string name="histogram_more">WIĘCEJ</string>
+    <string name="histogram_less">MNIEJ</string>
+    <string name="histogram_records">Liczba rekordów danych: %1$d</string>
 </resources>

@@ -24,8 +24,8 @@ import cc.pogoda.mobile.meteosystem.R;
  * Each sector has two independent values:
  * <ul>
  *     <li>count - controls the length of the sector, proportional to the highest count</li>
- *     <li>colour level - controls the colour of the sector, from green for the lowest value,
- *     through orange, up to dark red for the highest value</li>
+ *     <li>colour level - controls the colour of the sector, from blue for zero, through green,
+ *     yellow and orange, up to red for the highest value</li>
  * </ul>
  */
 public class DirectionHistogramView extends View {
@@ -34,16 +34,21 @@ public class DirectionHistogramView extends View {
 
     public static final float BIN_WIDTH_DEG = 360.0f / BINS;
 
-    private static final int COLOR_LOW = Color.rgb(0x2E, 0x7D, 0x32);    // green
-    private static final int COLOR_MID = Color.rgb(0xFB, 0x8C, 0x00);    // orange
-    private static final int COLOR_HIGH = Color.rgb(0x8B, 0x00, 0x00);   // dark red
+    /** Colours at 0, 25, 50, 75 and 100 % of the maximum level, with a linear transition in between */
+    static final int[] COLORS = {
+            Color.rgb(0, 0, 204),       // blue
+            Color.rgb(42, 213, 42),     // green
+            Color.rgb(255, 255, 0),     // yellow
+            Color.rgb(255, 153, 0),     // orange
+            Color.rgb(255, 0, 0)        // red
+    };
 
     private static final String[] CARDINALS = {"N", "E", "S", "W"};
 
     private final int[] counts = new int[BINS];
     private final int[] colorLevels = new int[BINS];
 
-    /** Colour level mapped to dark red. If not positive, the maximum of colour levels is used */
+    /** Colour level mapped to red. If not positive, the maximum of colour levels is used */
     private int colorLevelMax = -1;
 
     private final Paint sectorPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -83,8 +88,8 @@ public class DirectionHistogramView extends View {
      * @param binCounts   number of measurements in each sector, starting from north, clockwise.
      *                    Controls the length of each sector.
      * @param binColorLevels colour level of each sector, starting from north, clockwise. Scaled
-     *                    from green (0) through orange up to dark red (maximum level). May be null,
-     *                    then all sectors are green.
+     *                    from blue (0) through green, yellow and orange up to red (maximum level).
+     *                    May be null, then all sectors are blue.
      */
     public void setData(int[] binCounts, @Nullable int[] binColorLevels) {
         for (int i = 0; i < BINS; i++) {
@@ -95,7 +100,7 @@ public class DirectionHistogramView extends View {
     }
 
     /**
-     * Sets a fixed colour level which is drawn as dark red, so the colours are comparable between
+     * Sets a fixed colour level which is drawn as red, so the colours are comparable between
      * different stations. Zero or negative value restores the default: scale to the highest level.
      */
     public void setColorLevelMax(int max) {
@@ -104,16 +109,14 @@ public class DirectionHistogramView extends View {
     }
 
     /**
-     * Maps a fraction 0.0 - 1.0 into a colour: green -> orange -> dark red
+     * Maps a fraction 0.0 - 1.0 into a colour: blue -> green -> yellow -> orange -> red
      */
     public static int colorForFraction(float fraction) {
         float f = Math.max(0.0f, Math.min(1.0f, fraction));
-        if (f < 0.5f) {
-            return ColorUtils.blendARGB(COLOR_LOW, COLOR_MID, f * 2.0f);
-        }
-        else {
-            return ColorUtils.blendARGB(COLOR_MID, COLOR_HIGH, (f - 0.5f) * 2.0f);
-        }
+        float position = f * (COLORS.length - 1);
+        // the last colour is the end of the last transition, not a beginning of another one
+        int index = Math.min((int) position, COLORS.length - 2);
+        return ColorUtils.blendARGB(COLORS[index], COLORS[index + 1], position - index);
     }
 
     @Override
